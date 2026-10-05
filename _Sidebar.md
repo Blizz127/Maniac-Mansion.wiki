@@ -1,1 +1,7 @@
 * [[Home]]
+* [[Installation-and-Setup]]
+* [[Controls-and-Options]]
+* [[Known-Issues]]
+* [[FAQ]]
+* [[Milestones]]
+* [[Credits]]
