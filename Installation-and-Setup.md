@@ -1,66 +1,26 @@
 # Installation and Setup
 
-## Requirements
+For the **r14 hybrid preview**, use Linux x86_64 with **glibc 2.38+**. SDL2 is bundled. Older milestones and the current README say glibc 2.34+, but r14’s release-specific minimum is higher. Check your distribution’s version; a SteamOS/Bazzite label alone does not prove compatibility.
 
-- Linux, x86_64. The r14 hybrid preview needs **glibc 2.38 or newer** (SteamOS,
-  Bazzite and current desktop distributions; earlier milestone builds targeted
-  glibc 2.34+). SDL2 is bundled — no other dependencies.
-- Your own **Maniac Mansion (USA)** NES ROM as an `.nes` file: the No-Intro dump,
-  262,160 bytes. A clean dump with a different iNES header is also accepted. Other
-  regions and modified ROMs are not supported yet.
+1. Download `maniac-mansion-port-mm-r14-12c0015d-linux-x86_64.tar.gz` and optionally `SHA256SUMS` from [r14](https://github.com/Blizz127/Maniac-Mansion/releases/tag/mm-r14-12c0015d).
+2. Extract it into a writable directory: `tar xzf maniac-mansion-port-mm-r14-12c0015d-linux-x86_64.tar.gz`.
+3. Supply your own **Maniac Mansion (USA) NES ROM**, a 262,160-byte `.nes` file. Extract ZIPs first. Clean dumps with another iNES header are accepted; other regions or modified ROMs are unsupported.
+4. Enter the extracted package folder and run `./launch.sh "/path/to/Maniac Mansion (USA).nes"`. You can also use **FIND MY ROM** in the launcher. The ROM is checked before launch and never uploaded.
 
-## 1. Download
+The documented launcher remembers the ROM. `MM_ROM` can specify it, and `./launch.sh --check-rom FILE` validates it without opening the game. The package's `config.example.ini` describes configuration defaults. Battery saves and `port.log` are stored in per-user application directories, separate from the installation.
 
-From the [releases page](https://github.com/Blizz127/Maniac-Mansion/releases), take
-`maniac-mansion-port-<tag>-linux-x86_64.tar.gz`, plus `SHA256SUMS` if you want to
-verify it (`sha256sum -c SHA256SUMS`).
+On Steam Deck/Bazzite, the README describes adding `launch.sh` as a non-Steam game. For r14 this is setup guidance; physical handheld and physical mouse testing are not verified in the release notes.
 
-## 2. Unpack
+Original mode is the default each boot. Enhanced is opt-in, and every enhancement starts OFF; see [[Controls and Options]].
 
-Anywhere you like, for example:
+**Build from source:** the public repository contains the matching decompilation baseline; inherited `port/` sources are historical and do not reproduce the current release. With Python 3, Make, cc65 and your own USA ROM at `rom/original.nes`, follow [the decomp guide](https://github.com/Blizz127/Maniac-Mansion/blob/b0da26f9480cf19d034fb25f146bdd1cc6c8c15f/docs/decomp.md):
 
 ```sh
-mkdir -p ~/Games
-tar xzf ~/Downloads/maniac-mansion-port-*-linux-x86_64.tar.gz -C ~/Games
+make identify
+make
+make test
 ```
 
-## 3. Your ROM
+A byte-matching rebuilt ROM is a reconstruction result, not proof of a finished native engine. Keep generated ROMs, assembly and extracted content local.
 
-Extract the `.nes` file first if it is inside a `.zip`. The port checks the ROM by
-hash before launch; it is never uploaded anywhere. If it is in a `.zip`, extract it
-first. The expected values:
-
-| Check | Value |
-| --- | --- |
-| SHA-256 (whole file) | `e59f95a80497779b861daa26e1b890929fd2f9939e78003898d9bff3ea3f6db2` |
-| SHA-256 (PRG, without the 16-byte header) | `84f5377980d2fd44d71faec42f858b1e83540c2f55aba9236c3279d6dde8592a` |
-
-`launch.sh --check-rom FILE` checks a ROM and prints the result without launching.
-
-## 4. Run
-
-```sh
-~/Games/maniac-mansion-port-*/launch.sh "/path/to/Maniac Mansion (USA).nes"
-```
-
-The ROM is remembered, so afterwards `launch.sh` alone is enough. You can also:
-
-- set `MM_ROM`,
-- put `rom = …` under `[game]` in `~/.config/maniac-mansion-port/config.ini`,
-- or drop the `.nes` file on the window when asked,
-- or use **FIND MY ROM** in the launcher.
-
-On the Steam Deck or in Bazzite's Game Mode, add `launch.sh` as a non-Steam game.
-
-At the boot chooser you pick **Original** (the unchanged game, default) or
-**Enhanced** (opt-in; every enhancement still defaults to off — see
-[Controls and Options](Controls-and-Options)).
-
-## Data locations
-
-- Battery saves: `~/.local/share/maniac-mansion-port/saves/`
-- Log: `~/.local/state/maniac-mansion-port/port.log`
-- Options and their defaults: `config.example.ini` in the package
-
-The defaults reproduce the original game on an NTSC console: 8:7 pixels at an integer
-scale, no filters, nothing enhanced.
+Sources checked 2026-10-07: [README.md](https://github.com/Blizz127/Maniac-Mansion/blob/b0da26f9480cf19d034fb25f146bdd1cc6c8c15f/README.md), [docs/port-package.md](https://github.com/Blizz127/Maniac-Mansion/blob/b0da26f9480cf19d034fb25f146bdd1cc6c8c15f/docs/port-package.md), [docs/decomp.md](https://github.com/Blizz127/Maniac-Mansion/blob/b0da26f9480cf19d034fb25f146bdd1cc6c8c15f/docs/decomp.md), [published mm-r14-12c0015d notes](https://github.com/Blizz127/Maniac-Mansion/releases/tag/mm-r14-12c0015d).

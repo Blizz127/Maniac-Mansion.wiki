@@ -19,16 +19,16 @@ and quality-of-life options — each defaults to off and is enabled individually
 [Controls and Options](Controls-and-Options).
 
 **Where are my saves?**
-Battery saves live in `~/.local/share/maniac-mansion-port/saves/`. They are compatible
-with the in-game Save/Load as on the console.
+Battery saves live in the application’s per-user save directory, separate from the
+installation. The package documentation names the save file `maniac-mansion-usa.sav`.
 
 **Does it cost anything? Is it official?**
 No and no. It is a free, non-commercial fan project, not affiliated with or endorsed
 by Lucasfilm, LucasArts, Disney, Jaleco or Nintendo. See [Credits](Credits).
 
 **Which platforms are supported?**
-Linux x86_64 (glibc 2.38+ for r14). Verified on SteamOS/Bazzite-style setups as a
-non-Steam game; physical handhelds are untested.
+Linux x86_64 (glibc 2.38+ for r14). The README describes non-Steam-game setup;
+r14’s physical handheld testing is unverified. Check the installed glibc version.
 
 **Can I use a PAL or modified ROM?**
 Not yet — only the USA No-Intro dump (a clean dump with a different iNES header is
@@ -47,3 +47,5 @@ tag and your setup. Note that only the traced parts of the game are verified so 
 The matching decompilation tooling and address documentation are public in the same
 repository; current port development happens privately, with public binary releases at
 milestones.
+
+Sources checked 2026-10-07: [README.md](https://github.com/Blizz127/Maniac-Mansion/blob/b0da26f9480cf19d034fb25f146bdd1cc6c8c15f/README.md), [docs/port-package.md](https://github.com/Blizz127/Maniac-Mansion/blob/b0da26f9480cf19d034fb25f146bdd1cc6c8c15f/docs/port-package.md), [published mm-r14-12c0015d notes](https://github.com/Blizz127/Maniac-Mansion/releases/tag/mm-r14-12c0015d).

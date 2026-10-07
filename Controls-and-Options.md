@@ -40,8 +40,8 @@ cycle through verbs.
 - All options with their defaults are documented in `config.example.ini` in the
   package.
 
-## Dev menu
+## Version-specific menu
 
-An optional dev menu (fast-forward speed, screenshots, quick save and load, display
-options) is off by default. Start the port with `MM_DEV_MENU=1`, then press F8, or
-Back+Start on the same controller.
+In r14, open the Options/Enhancements menu with **F8** or **Back+Start** on a controller. Enhanced mode is opt-in and its options start OFF. The README’s older `MM_DEV_MENU=1` instructions and r2’s default-on dev-menu description belong to earlier configurations; they do not establish r14’s menu defaults.
+
+Sources checked 2026-10-07: [README.md](https://github.com/Blizz127/Maniac-Mansion/blob/b0da26f9480cf19d034fb25f146bdd1cc6c8c15f/README.md), [published mm-r14-12c0015d notes](https://github.com/Blizz127/Maniac-Mansion/releases/tag/mm-r14-12c0015d).

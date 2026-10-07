@@ -5,3 +5,4 @@
 * [[FAQ]]
 * [[Milestones]]
 * [[Credits]]
+* [[Troubleshooting]]

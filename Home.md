@@ -30,6 +30,7 @@ The current public release is
 
 - [Installation and Setup](Installation-and-Setup) — download, ROM requirements, first run
 - [Controls and Options](Controls-and-Options) — keyboard, controller, mouse mode, enhancements
+- [Troubleshooting](Troubleshooting) — ROM validation and startup messages
 - [Known Issues](Known-Issues) — platform limits and what is verified
 - [FAQ](FAQ) — common questions, including the native/hybrid question
 - [Milestones](Milestones) — status, changelog and verification level
